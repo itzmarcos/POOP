@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import date
 
 busca = input("Nome: ").strip()
 
@@ -11,12 +12,28 @@ try:
         # print(lista)
         total = 0
         for total, amigo in enumerate(cur, start=1):
-            print(f"{amigo['nome']} nasceu em {amigo['nascimento']}")
+            txtnasc = amigo['nascimento']
 
-        print(f'Total encontrado {total}')  
+            data = date.fromisoformat(str(txtnasc))
+            
+
+            print(f"{amigo['nome']} nasceu em {amigo['nascimento']}")
+      
+        if total == 0:
+            print(f'Nenhum resultado encontrado')
+        else:
+            print(f'Total encontrado {total}')
+
+        print(data)
+
 except sqlite3.Error as erro:
     print(f'Falha no banco: {erro}')
 except Exception as erro:
     print(f'Algo deu errado {erro}')
+
+
+
+        
+
 
 

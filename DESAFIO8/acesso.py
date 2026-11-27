@@ -14,7 +14,6 @@ try:
         total = 0
         for total, amigo in enumerate(cur, start=1):
             txtnasc = amigo['nascimento']
-
             info_nasc = ""
             if not txtnasc:
                 info_nasc = "sem data de nascimento"
@@ -31,7 +30,7 @@ try:
                     info_nasc = "Data Invalida"
 
             print(f'{amigo['nome']}{info_nasc}')
-      
+        print('=' * 45)
         if total == 0:
             print(f'Nenhum resultado encontrado')
         else:

@@ -23,16 +23,20 @@ def main():
 
         match opcao:
             case "1":
-                pass
+                if not cadastrar():
+                    print('\n [ERROR] Não foi possivel cadastrar')
 
             case "2":
-                pass
+                if not listar_pessoas():
+                    print('\n[ERROR] Não foi possivel mostrar a listagem')
 
             case "3":
-                pass
+                if not atualizar():
+                    print("\n[ERROR] Não foi possivel atualizar o cadastro")
 
             case "4":
-                pass
+                if not deletar():
+                    print("\n[ERROR] Não foi possivel deletar a pessoa")
 
             case "5":
                 pass

@@ -39,7 +39,8 @@ def main():
                     print("\n[ERROR] Não foi possivel deletar a pessoa")
 
             case "5":
-                pass
+                if not buscar():
+                    print("\n[ERROR] Não foi possivel buscar os dados")
 
             case "0":
                 print("Encerrando o sistema..")

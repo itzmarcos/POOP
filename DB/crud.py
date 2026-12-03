@@ -12,21 +12,22 @@ def criar_banco():
     except sqlite3.Error as erro:
         print(f"Falha na criação do banco: {erro}")
         return False
+    
 def cadastro_em_massa():
     cad_pessoas = [
-        ("1", "Maria", "20")
-        ("2", "Joao", "32")
-        ("3", "Cleiton", "15")
-        ("4", "Mariane", "21")
+        ("1", "Maria", "1.60")
+        ("2", "Joao", "1.80")
+        ("3", "Cleiton", "1.90")
+        ("4", "Mariane", "1.95")
     ]
 
     try:
         with sqlite3.connect(nome_banco) as db:
             cur = db.cursor()
-            cur.executemany("INSERT INTO pessoas (cod, nome, idade) VALUES (?, ?, ?)", cad_pessoas)
+            cur.executemany("INSERT INTO pessoas (cod, nome, altura) VALUES (?, ?, ?)", cad_pessoas)
 
     except sqlite3.Error as erro:
-        print("Falha ao fazer o cadastro em massa!")
+        print(f"Falha ao fazer o cadastro em massa! {erro}")
 
 def cadastrar():
     print(' --- NOVO CADASTRO DE PESSOA --- ')
@@ -36,25 +37,30 @@ def cadastrar():
         print("ERROR, o nome é um campo obrigatorio")
         return False
 
-    val_idade = input('Idade: ').strip()
-    if not val_idade:
+    val_altura = input('Altura: ').strip()
+    if not val_altura:
         print("[ERROR] Idade é um campo obrigatorio")
         return False
 
     try:
-        val_idade = val_idade.replace(',', '.')
-
-        val_idade = float(val_idade)
-
-        print(f'Número válido: {val_idade}')
+        altura = float(val_altura)
+        if altura <= 0.30 or altura > 3.0:
+            print('[ERROR] Valor incoerente para altura!')
+            return False
 
     except ValueError:
-        print('Erro: você deve digitar um número!')
+        print('[ERROR] A altura precisa ser um numero')
+        return False
 
     try:
         with sqlite3.connect(nome_banco) as db:
             cur = db.cursor()
-            cur.execute()
+            cur.execute('INSERT INTO pessoas (nome, altura) VALUES (?, ?)', (val_nome, val_altura))
+            print(f'Cadastro de {val_nome} realizado com sucesso')
+            return True
+    except sqlite3.Error as erro:
+        print(f'[ERROR] Falha no cadastro do banco: {erro}')
+        return False
 
 def listar_pessoas():
     pass

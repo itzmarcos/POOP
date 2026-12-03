@@ -15,10 +15,10 @@ def criar_banco():
     
 def cadastro_em_massa():
     cad_pessoas = [
-        ("1", "Maria", "1.60")
-        ("2", "Joao", "1.80")
-        ("3", "Cleiton", "1.90")
-        ("4", "Mariane", "1.95")
+        ("1", "Maria", "1.60"),
+        ("2", "Joao", "1.80"),
+        ("3", "Cleiton", "1.90"),
+        ("4", "Mariane", "1.95"),
     ]
 
     try:
@@ -37,7 +37,7 @@ def cadastrar():
         print("ERROR, o nome é um campo obrigatorio")
         return False
 
-    val_altura = input('Altura: ').strip()
+    val_altura = input('Altura: ').strip().replace(",",".")
     if not val_altura:
         print("[ERROR] Idade é um campo obrigatorio")
         return False

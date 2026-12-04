@@ -100,7 +100,41 @@ def deletar():
 
     listar_pessoas()
 
-    
+    entrada_cod = input(f'Informe COD: ').strip()
+    if not entrada_cod.isdigit():
+        print('[ERROR] CODIGO INVALIDO')
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with sqlite3.connect(nome_banco) as db:
+            cur = db.cursor()
+            cur.execute('SELECT nome, altura FROM pessoas WHERE cod = ?;', (vcod,))
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f'[ERROR] Pessoa com codigo {vcod} não encontrada.')
+                return False
+
+            vnome, valtura = pessoa
+
+            print(f'\n Encontrei o registro {vnome} com {valtura:.2f}m de altura')
+
+            conf = input('Deseja realmente deletar: [S/N] ').upper()
+
+            if conf != "S":
+                print('[AVISO] Exclusão foi cancelada')
+                return True
+
+            cur.execute('DELETE FROM pessoas WHERE cod = ?;', (vcod,))
+            print(f'[AVISO] Acabei de deletar os dados de {vnome}')
+            return True
+        
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA AO DELETAR: {erro}')
+
+
 
 def buscar():
     print('\n --- BUSCA DE PESSOA POR NOME --- ')

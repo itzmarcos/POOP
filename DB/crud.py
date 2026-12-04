@@ -96,7 +96,11 @@ def atualizar():
     pass
 
 def deletar():
-    pass
+    print('---- EXCLUSÃO DE DADOS ----')
+
+    listar_pessoas()
+
+    
 
 def buscar():
     print('\n --- BUSCA DE PESSOA POR NOME --- ')

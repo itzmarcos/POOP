@@ -13,7 +13,7 @@ def exibir_menu():
     print("\n" + "=" * 30)
 def main():
 
-    cadastro_em_massa()
+    #cadastro_em_massa()
 
     if not criar_banco():
         print("Algum problema aconteceu ao criar o banco")

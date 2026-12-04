@@ -63,7 +63,34 @@ def cadastrar():
         return False
 
 def listar_pessoas():
-    pass
+    print('---- LISTAGEM COMPLETA DE PESSOAS CADASTRADAS -----')
+    try:
+        with sqlite3.connect(nome_banco) as db:
+            cur = db.cursor()
+            cur.execute('SELECT cod, nome, altura FROM pessoas ORDER BY nome;')
+            primeiro = cur.fetchone()
+            if not primeiro:
+                print(f'[AVISO] NENHUMA PESSOA FOI CADASTRADA ATÉ AGORA')
+                return True
+            
+            print(f"\n" + "=" * 45)
+            print(f'{'COD':<6} {'NOME':<28} {'ALTURA':>8}')
+            print(f'-' * 45)
+            
+            vcod, vnome, valtura = primeiro
+            print(f'{vcod:<6} {vnome:<28} {valtura:>8}')
+            
+            for vcod, vnome, valtura in cur:
+                print(f'{vcod:<6} {vnome:<28} {valtura:>8}m')
+
+            print(f'\n' + "=" * 45)
+
+            return True
+
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA AO ACESSAR O BANCO: {erro}')
+        return False
+            
 
 def atualizar():
     pass
@@ -72,4 +99,36 @@ def deletar():
     pass
 
 def buscar():
-    pass
+    print('\n --- BUSCA DE PESSOA POR NOME --- ')
+
+    termo = input('Nome (ou parte dele): ')
+    if not termo:
+        print('[AVISO] NENHUM TERMO FOI INFORMADO')
+        return False
+    
+    try:
+        with sqlite3.connect(nome_banco) as db:
+            cur = db.cursor()
+            cur.execute("SELECT cod, nome, altura FROM pessoas WHERE nome LIKE ? ORDER BY nome;", (f"%{termo}%",))
+
+            primeiro = cur.fetchone()
+            if not primeiro:
+                print(f"[AVSO] Nenhuma pessoa fo encontrada com o '{termo}'.")
+                return True
+
+            print(f"\n" + "=" * 45)
+            print(f'{'COD':<6} {'NOME':<28} {'ALTURA':>8}')
+            print(f'-' * 45)
+
+            vcod, vnome, valtura = primeiro
+            print(f'{vcod:<6} {vnome:<28} {valtura:>8}')
+
+            for vcod, vnome, valtura in cur:
+                print(f'{vcod:<6} {vnome:<28} {valtura:>8}m')
+
+            print(f'\n' + '=' * 45)
+            return True
+        
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA AO BUSCAR NO BANCO: {erro}')
+        return False

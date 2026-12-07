@@ -117,11 +117,11 @@ def atualizar():
 
             print(f'[ALERTA] Pressione [ENTER] sem digita nada para manter o valor atual.')
 
-            nnome = input(f'Novo nome [{vnome}]: ').strip()
+            nnome = input(f'Nome [{vnome}]: ').strip()
             if not nnome:
                 nnome = vnome
 
-            naltura = input(f'Nova altura [{valtura:.2f}m]: ').strip().replace(",", ".")
+            naltura = input(f'Altura [{valtura:.2f}m]: ').strip().replace(",", ".")
             if not naltura:
                 naltura = vnome
             else:

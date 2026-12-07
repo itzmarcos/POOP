@@ -134,7 +134,7 @@ def atualizar():
                     print(f'[ERROR] A altura deve ser um numero real.')
                     return False
 
-            cur.execute('SELECT pessoas SET nome = ?, altura = ? WHERE cod = ?;', (nnome, nalturaf, vcod))
+            cur.execute('UPDATE pessoas SET nome = ?, altura = ? WHERE cod = ?;', (nnome, nalturaf, vcod))
             print(f'Cadastro de {nnome} alterado com SUCESSO!')
             return True
     except sqlite3.Error as erro:

@@ -93,7 +93,26 @@ def listar_pessoas():
             
 
 def atualizar():
-    pass
+    print('--- ATUALIZAR DADOS CADASTRAIS ---')
+
+    listar_pessoas()
+
+    entrada_cod = input('Informe codigo: ').strip()
+    if not entrada_cod.isdigit():
+        print('[ERRO] Codigo invalido!')
+        return False
+
+    vcod = int(entrada_cod)
+
+    try:
+        with sqlite3.connect(nome_banco) as db:
+            cur = db.cursor()
+            cur.execute('SELECT nome, altura FROM pessoas WHERE cod=?;',(vcod,))
+            pessoa = cur.fetchone()
+            
+
+    except sqlite3.Error as erro:
+        print(f'[ERROR] Falha no banco {erro}')
 
 def deletar():
     print('---- EXCLUSÃO DE DADOS ----')

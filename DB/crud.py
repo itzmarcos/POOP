@@ -109,7 +109,37 @@ def atualizar():
             cur = db.cursor()
             cur.execute('SELECT nome, altura FROM pessoas WHERE cod=?;',(vcod,))
             pessoa = cur.fetchone()
-            
+
+            if not pessoa:
+                print(f'[ERROR] Pessoa com codigo {vcod} não encontrada no banco de dados.')
+
+            vnome, valtura = pessoa
+
+            print(f'[ALERTA] Pressione [ENTER] sem digita nada para manter o valor atual.')
+
+            nnome = input(f'Novo nome [{vnome}]: ').strip()
+            if not nnome:
+                nnome = vnome
+
+            naltura = input(f'Nova altura [{valtura:.2f}m]: ').strip().replace(",", ".")
+            if not naltura:
+                naltura = vnome
+            else:
+                try:
+                    nalturaf = float(naltura)
+                    if nalturaf <= 0 or nalturaf > 3:
+                        print('[ERROR] ALTURA INVALIDA')
+                        return False
+                except ValueError:
+                    print(f'[ERROR] A altura deve ser um numero real.')
+                    return False
+
+            cur.execute('SELECT pessoas SET nome = ?, altura = ? WHERE cod = ?;', (nnome, nalturaf, vcod))
+            print(f'Cadastro de {nnome} alterado com SUCESSO!')
+            return True
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA NO BANCO: {erro}')
+
 
     except sqlite3.Error as erro:
         print(f'[ERROR] Falha no banco {erro}')

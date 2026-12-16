@@ -18,5 +18,26 @@ def main():
         print('ERROR, algo aconteceu ao criar o registro de dados!')
         raise SystemExit
 
+    while True:
+        exibir()
+        opcao = input('Opção: ').strip()
+
+        match opcao:
+            case '1':
+                if not registrar():
+                    pass
+            case '2':
+                if not listar_pessoas():
+                    pass
+            case '3':
+                if not atualizar():
+                    pass
+            case '4':
+                if not deletar():
+                    pass
+            case '0':
+                print('SISTEMA FINALIZADO!')
+                break
+        input('Pressione ENTER para continuar...')
 if __name__ == "__main__":
     main()

@@ -30,7 +30,6 @@ def registra_total():
         print(f'FALHA NO REGISTRO TOTAL {erro}')
 
 
-
 def registrar():
 
     listar_pessoas()
@@ -40,9 +39,17 @@ def registrar():
         print('ERROR, o nome é obrigatorio...')
         return False
     
+    if not all(palavra.isalpha() for palavra in val_nome.split()):
+        print('ERROR, digite apenas letras no nome!')
+        return False
+    
     val_valor = input('Valor: ').strip().replace(',', '.')
     if not val_valor:
         print('ERROR, valor invalido!')
+        return False
+
+    if not val_valor.isdigit():
+        print('ERROR, digite apenas números!')
         return False
 
     try:

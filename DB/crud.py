@@ -39,7 +39,7 @@ def cadastrar():
 
     val_altura = input('Altura: ').strip().replace(",",".")
     if not val_altura:
-        print("[ERROR] Idade é um campo obrigatorio")
+        print("[ERROR] Altura é um campo obrigatorio")
         return False
 
     try:

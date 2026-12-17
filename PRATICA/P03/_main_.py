@@ -25,10 +25,10 @@ def main():
         match opcao:
             case '1':
                 if not registrar():
-                    pass
+                    print(f'Falha ao tenta registrar')
             case '2':
                 if not listar_pessoas():
-                    pass
+                    print(f"Falha na visualização de dados")
             case '3':
                 if not atualizar():
                     pass

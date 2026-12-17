@@ -33,6 +33,8 @@ def registra_total():
 
 def registrar():
 
+    listar_pessoas()
+
     val_nome = input('Nome: ').strip()
     if not val_nome:
         print('ERROR, o nome é obrigatorio...')
@@ -41,18 +43,44 @@ def registrar():
     val_valor = input('Valor: ').strip().replace(',', '.')
     if not val_valor:
         print('ERROR, valor invalido!')
+        return False
 
     try:
         with sqlite3.connect(anotacao) as db:
             cur = db.cursor()
-            cur.execute('INSERT INTO pessoas (cod, nome, valor) VALUES (?, ?, ?)', (val_nome, val_valor))
+            cur.execute('INSERT INTO pessoas (nome, valor) VALUES (?, ?)', (val_nome, val_valor))
             print(f'Registro de {val_nome} realizado com SUCESSO')
+            return True
 
     except sqlite3.Error as erro:
         print(f'FALHA AO REGISTRA DADOS {erro}')
+        return False
 
 def listar_pessoas():
-    pass
+    try:
+        with sqlite3.connect(anotacao) as db:
+            cur = db.cursor()
+            cur.execute('SELECT cod, nome, valor FROM pessoas ORDER BY nome')
+            primeiro = cur.fetchone()
+            if not primeiro:
+                print(f'ERROR, nao houve nenhum dado registrado até agora')
+                return True
+            
+            print("=" * 40)
+            print(f"{'COD':<6} {'NOME':<20} {'VALOR':>8}")
+            print("=" * 40)
+
+            vcod, vnome, vvalor = primeiro
+
+            for vcod, vnome, vvalor in cur:
+                print(f"{vcod:<6} {vnome:<20} ${vvalor:>8}")
+
+            print("=" * 40)
+            return True
+            
+    except sqlite3.Error as erro:
+        print(f'FALHA NA VISUALIZAÇÃO DE DADOS {erro}')
+        return False
 
 def atualizar():
     pass

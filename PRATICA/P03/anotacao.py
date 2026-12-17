@@ -74,15 +74,17 @@ def listar_pessoas():
                 return True
             
             print("=" * 40)
-            print(f"{'COD':<6} {'NOME':<20} {'VALOR':>8}")
+            print(f"{'COD':<6} {'NOME':<28} {'VALOR':>8}")
             print("=" * 40)
 
             vcod, vnome, vvalor = primeiro
+            print(f"{vcod:<6} {vnome:<28} ${vvalor:>8}")
 
             for vcod, vnome, vvalor in cur:
-                print(f"{vcod:<6} {vnome:<20} ${vvalor:>8}")
+                print(f"{vcod:<6} {vnome:<28} ${vvalor:>8}")
 
             print("=" * 40)
+            
             return True
             
     except sqlite3.Error as erro:

@@ -32,7 +32,24 @@ def registra_total():
 
 
 def registrar():
-    pass
+
+    val_nome = input('Nome: ').strip()
+    if not val_nome:
+        print('ERROR, o nome é obrigatorio...')
+        return False
+    
+    val_valor = input('Valor: ').strip().replace(',', '.')
+    if not val_valor:
+        print('ERROR, valor invalido!')
+
+    try:
+        with sqlite3.connect(anotacao) as db:
+            cur = db.cursor()
+            cur.execute('INSERT INTO pessoas (cod, nome, valor) VALUES (?, ?, ?)', (val_nome, val_valor))
+            print(f'Registro de {val_nome} realizado com SUCESSO')
+
+    except sqlite3.Error as erro:
+        print(f'FALHA AO REGISTRA DADOS {erro}')
 
 def listar_pessoas():
     pass

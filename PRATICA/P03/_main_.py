@@ -12,7 +12,7 @@ def exibir():
 
 
 def main():
-    registra_total()
+    #registra_total()
 
     if not criar_banco():
         print('ERROR, algo aconteceu ao criar o registro de dados!')

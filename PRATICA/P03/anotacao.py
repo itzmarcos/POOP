@@ -92,7 +92,30 @@ def listar_pessoas():
         return False
 
 def atualizar():
-    pass
+
+    listar_pessoas()
+
+    cod = input("codigo: ").strip()
+    if not cod.isdigit():
+        print("[ERROR] codigo invalido!")
+        return False
+
+    vcod = int(cod)
+
+    try:
+        with sqlite3.connect(anotacao) as db:
+            cur = db.cursor()
+            cur.execute('SELECT nome, valor FROM pessoas WHERE cod=?;', (vcod,))
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f"[ERROR] Pessoa com codigo {vcod} não encontrada nos registros")
+
+            vnome, vvalor = pessoa
+            print(f"[ALERTA] Pressione [ENTER] sem digita nada para manter o valor atual.")
+
+    except sqlite3.Error as erro:
+        print(f'[ERROR] falha no banco de dados {erro}')
 
 def deletar():
     pass

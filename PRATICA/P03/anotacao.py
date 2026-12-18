@@ -114,6 +114,31 @@ def atualizar():
             vnome, vvalor = pessoa
             print(f"[ALERTA] Pressione [ENTER] sem digita nada para manter o valor atual.")
 
+            nnome = input(f'Nome [{vnome}]: ').strip()
+            if not nnome:
+                nnome = vnome
+
+            nvalor = input(f'Valor [{vvalor}]: ').strip().replace(',', '.')
+            if not nvalor:
+                nvalor = vvalor
+
+            else:
+                try:
+                    if not nvalor.isdigit():
+                            print('ERROR, digite apenas números!')
+                            return False
+
+                except ValueError:
+                    print('DIGITE UM NUMERO, VALOR INVALIDO')
+                    return False
+
+            cur.execute('UPDATE pessoas SET nome = ?, valor = ? WHERE cod = ?;', (nnome, vvalor, vcod))
+            print(f"REGISTRO DE {nnome} ALTERADO COM SUCESSO!")
+            return True
+
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA NO BANCO: {erro}')
+
     except sqlite3.Error as erro:
         print(f'[ERROR] falha no banco de dados {erro}')
 

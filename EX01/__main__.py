@@ -24,7 +24,7 @@ try:
         if status:
             print('Cadastro feito com sucesso')
         else:
-            print('Erro ao cadastrar!')
+            print('Erro no cadastrar!')
 except Exception as e:
     print(f'ERROR {e}')
 

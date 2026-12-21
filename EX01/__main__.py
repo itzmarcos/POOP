@@ -14,12 +14,22 @@ class Pessoa(peewee.Model):
 db.connect()
 db.create_tables([Pessoa])
 
+#Inclusão
 nova, status = Pessoa.get_or_create(nome='Andre', bairro='Botafogo')
 if status:
     print('Cadastro feito com sucesso')
 else:
     print('Erro ao cadastrar!')
 
+#alterar
+try:
+    pess = Pessoa.get_by_id(3)
+    pess.nome = 'Barbara'
+    pess.save()
+except Pessoa.DoesNotExist:
+    print('Pessoa não encontrada!')
+
+#listagem
 galera = Pessoa.select().order_by(Pessoa.nome)
 if galera.exists():
     for p in galera:

@@ -26,8 +26,17 @@ try:
     pess = Pessoa.get_by_id(3)
     pess.nome = 'Barbara'
     pess.save()
+    print('Registro atualizado com sucesso!')
 except Pessoa.DoesNotExist:
     print('Pessoa não encontrada!')
+#Exclusão
+try:
+    pess = Pessoa.get_by_id(3)
+    pess.delete_instance
+    print("Registro apagado!")
+except Pessoa.DoesNotExist:
+    print('A pessoa a ser deletada não foi encontrada')
+
 
 #listagem
 galera = Pessoa.select().order_by(Pessoa.nome)

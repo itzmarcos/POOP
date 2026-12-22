@@ -73,9 +73,9 @@ def listar_pessoas():
                 print(f'ERROR, nao houve nenhum dado registrado até agora')
                 return True
             
-            print("=" * 40)
+            print("=" * 45)
             print(f"{'COD':<6} {'NOME':<28} {'VALOR':>8}")
-            print("=" * 40)
+            print("=" * 45)
 
             vcod, vnome, vvalor = primeiro
             print(f"{vcod:<6} {vnome:<28} ${vvalor:>8}")
@@ -83,7 +83,7 @@ def listar_pessoas():
             for vcod, vnome, vvalor in cur:
                 print(f"{vcod:<6} {vnome:<28} ${vvalor:>8}")
 
-            print("=" * 40)
+            print("=" * 45)
             
             return True
             
@@ -198,9 +198,9 @@ def Pesquisar():
             print(f"[AVISO] NENHUMA PESSOA FOI ENCONTRADA COM O '{termo}'.")
             return True
 
-        print('-' * 35)
+        print('-' * 45)
         print(f'{'COD':<6} {'NOME':<28} {'VALOR':>8}')
-        print('-' * 35)
+        print('-' * 45)
 
         vcod, vnome, vvalor = primeiro
         print(f"{vcod:<6} {vnome:<28} {vvalor:>8}")
@@ -209,14 +209,15 @@ def Pesquisar():
             print(f"{vcod:<6} {vnome:<28} {vvalor:>8}")
 
         print('=' * 45)
-        if vvalor >= 500:
-            print(f'\033[31mTA DEVENDO MAIS QUE 500 REAIS, É MELHOR COBRAR\033[0m')
 
-        elif vvalor >= 1000:
-            print(f'\033[31mSERÁ QUE VAI TE PAGAR? FICA DE OLHO!\033[0m')
+        if vvalor > 1000:
+            print(f'\033[31mTU JA PERDEU ESSES {vvalor} E NEM SABE \033[0m')
+
+        elif vvalor > 500:
+            print(f'\033[33mTA DEVENDO {vvalor} REAIS, É MELHOR COBRAR\033[0m')
         
         else:
-            print('\033[32mTA DEVENDO MENOS DE 500, DA PRA RELEVAR\033[0m')
+            print(f'\033[32mTA DEVENDO APENAS {vvalor}, DA PRA RELAXAR\033[0m')
         print('=' * 45)
 
         print(f'\n' + '-' * 45)

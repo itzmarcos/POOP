@@ -34,7 +34,7 @@ def main():
                     print('FALHA AO ATUALIZAR OS DADOS')
             case '4':
                 if not deletar():
-                    pass
+                    print('FALHA AO DELETAR OS DADOS')
             case '0':
                 print('SISTEMA FINALIZADO!')
                 break

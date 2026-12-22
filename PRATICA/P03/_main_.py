@@ -8,6 +8,7 @@ def exibir():
     print('2 - Listar Pessoas')
     print('3 - Atualizar')
     print('4 - Deletar')
+    print('5 - Pesquisar')
     print('0 - Exit')
 
 
@@ -35,6 +36,9 @@ def main():
             case '4':
                 if not deletar():
                     print('FALHA AO DELETAR OS DADOS')
+            case '5':
+                if not Pesquisar():
+                    print('FALHA AO PESQUISAR DADOS')
             case '0':
                 print('SISTEMA FINALIZADO!')
                 break

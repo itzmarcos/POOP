@@ -143,6 +143,7 @@ def atualizar():
         print(f'[ERROR] falha no banco de dados {erro}')
 
 def deletar():
+
     print('Deletar devedor')
 
     listar_pessoas()
@@ -180,3 +181,34 @@ def deletar():
 
     except sqlite3.Error as erro:
         print(f'[ERROR] FALHA AO DELETAR {erro}')
+
+def Pesquisar():
+
+    termo = input('Nome: ')
+    if not termo:
+        print(f'[ERROR] NOME NÃO ENCONTRADO!')
+
+    try:
+        with sqlite3.connect(anotacao) as db:
+            cur = db.cursor()
+            cur.execute('SELECT cod, nome, valor FROM pessoas WHERE nome LIKE ? ORDER BY nome;', (f"%{termo}%",))
+
+        primeiro = cur.fetchone()
+        if not primeiro:
+            print(f"[AVISO] NENHUMA PESSOA FOI ENCONTRADA COM O '{termo}'.")
+            return True
+
+        print('-' * 35)
+        print(f'{'COD':<6} {'NOME':<28} {'VALOR':>8}')
+        print('-' * 35)
+
+        vcod, vnome, vvalor = primeiro
+        print(f"{vcod:<6} {vnome:<28} {vvalor:>8}")
+
+        for vcod, vnome, vvalor in cur:
+            print(f"{vcod:<6} {vnome:<28} {vvalor:>8}")
+
+        print(f'\n' + '-' * 45)
+
+    except sqlite3.Error as e:
+        print(f'[ERROR] FALHA NOS DADOS {e}')

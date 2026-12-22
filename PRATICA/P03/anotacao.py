@@ -143,4 +143,40 @@ def atualizar():
         print(f'[ERROR] falha no banco de dados {erro}')
 
 def deletar():
-    pass
+    print('Deletar devedor')
+
+    listar_pessoas()
+
+    cod = input('Cod: ').strip()
+    if not cod.isdigit():
+        print('Codigo invalido!')
+        return False
+
+    vcod = int(cod)
+
+    try:
+        with sqlite3.connect(anotacao) as db:
+            cur = db.cursor()
+            cur.execute('SELECT nome, valor FROM pessoas WHERE cod = ?;', (vcod,))
+            pessoa = cur.fetchone()
+
+            if not pessoa:
+                print(f'[ERROR] Pessoa do {vcod} não encontrada')
+                return False
+
+            vnome, vvalor = pessoa
+
+            print(f"\n Encontrei o registro {vnome} com o {vvalor}$")
+
+            conf = input('Deseja realmente deletar: [S/N]').upper()
+
+            if conf != "S":
+                print('[AVISO] Exclusão foi cancelada')
+                return True
+
+            cur.execute('DELETE FROM pessoas WHERE cod = ?;',(vcod,))
+            print(f'[AVISO] Dados deletado de {vnome}')
+            return True
+
+    except sqlite3.Error as erro:
+        print(f'[ERROR] FALHA AO DELETAR {erro}')

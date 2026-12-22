@@ -208,7 +208,20 @@ def Pesquisar():
         for vcod, vnome, vvalor in cur:
             print(f"{vcod:<6} {vnome:<28} {vvalor:>8}")
 
+        print('=' * 45)
+        if vvalor >= 500:
+            print(f'\033[31mTA DEVENDO MAIS QUE 500 REAIS, É MELHOR COBRAR\033[0m')
+
+        elif vvalor >= 1000:
+            print(f'\033[31mSERÁ QUE VAI TE PAGAR? FICA DE OLHO!\033[0m')
+        
+        else:
+            print('\033[32mTA DEVENDO MENOS DE 500, DA PRA RELEVAR\033[0m')
+        print('=' * 45)
+
         print(f'\n' + '-' * 45)
+        return True
 
     except sqlite3.Error as e:
         print(f'[ERROR] FALHA NOS DADOS {e}')
+        return False
